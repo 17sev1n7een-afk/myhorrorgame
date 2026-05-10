@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bvhstgxcglevt"]
+
+[ext_resource type="PackedScene" uid="uid://l4408ao1jhy1" path="res://scenes/abandoned_house.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://ckrfv4sld1smo" path="res://scenes/player.tscn" id="2_0xm2m"]
+
+[node name="main" type="Node3D" unique_id=2075694248]
+
+[node name="Abandoned_House" parent="." unique_id=575568458 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 95.146126)
+
+[node name="player" parent="." unique_id=820275516 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.823544, -3.8146973e-06, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1213068896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.840584, -1.0906622, -2.1708984)
+use_collision = true
+size = Vector3(15.654587, 0.001, 13.267578)

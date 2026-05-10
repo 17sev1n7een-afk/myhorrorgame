@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://ckrfv4sld1smo"]
+
+[ext_resource type="Script" uid="uid://cqh2pmqe4mnlh" path="res://scripts/player.gd" id="1_3vyb7"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u8vuu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
+
+[node name="player" type="CharacterBody3D" unique_id=820275516]
+script = ExtResource("1_3vyb7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=971691738]
+mesh = SubResource("CapsuleMesh_u8vuu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=996698972]
+shape = SubResource("CapsuleShape3D_3vyb7")
+
+[node name="head" type="Node3D" parent="." unique_id=632066734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7368672, 0.0014414787)
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=1620456649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.16248351)
+
+[node name="InteractionRay" type="RayCast3D" parent="head" unique_id=1258604291]
+target_position = Vector3(0, 0, -3)
+collision_mask = 3
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=719140724]
+
+[node name="InteractionPrompt" type="Control" parent="UI" unique_id=1415755332]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="UI/InteractionPrompt" unique_id=1174597580]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.5
+offset_top = -11.5
+offset_right = 70.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "press e to interact"
+horizontal_alignment = 1
